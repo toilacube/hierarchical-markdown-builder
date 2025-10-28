@@ -20,23 +20,23 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
 
 ## Tasks
 
-- [ ] 1.0 Set up project structure and Python environment configuration
+- [x] 1.0 Set up project structure and Python environment configuration
   - [x] 1.1 Create `pyproject.toml` with project metadata (name, version, requires-python >= 3.9)
   - [x] 1.2 Add Python dependencies to `pyproject.toml` (requests library for HTTP calls if needed)
   - [x] 1.3 Create `.gitignore` with entries for `.venv/`, `*.pdf`, `*_combined.md`, `__pycache__/`, and `.DS_Store`
   - [x] 1.4 Initialize uv virtual environment by running `uv venv` to create `.venv/`
   - [x] 1.5 Verify environment setup by running `uv sync` to install dependencies
 - [ ] 2.0 Implement core Python build script (build.py) with directory scanning and content aggregation
-  - [ ] 2.1 Create `build.py` skeleton with main function and command-line argument parsing (expects directory path as first argument)
-  - [ ] 2.2 Implement recursive directory scanning function that walks directory tree and collects all `.md` files in alphabetical order
-  - [ ] 2.3 Implement header level adjustment logic that tracks directory depth and increments header levels (# becomes ##, ## becomes ###, etc.) accordingly
-  - [ ] 2.4 Implement directory-to-header conversion that creates header lines from directory names based on depth level
-  - [ ] 2.5 Implement content aggregation function that combines adjusted markdown content into a single temporary file (`{dirname}_combined.md`)
-  - [ ] 2.6 Add error handling for missing/invalid directory paths with clear error messages
-  - [ ] 2.7 Add error handling for directories with no `.md` files found
-  - [ ] 2.8 Implement dynamic output filename generation based on source directory name
-  - [ ] 2.9 Add cleanup logic to remove temporary combined markdown file after build completes or fails
-  - [ ] 2.10 Add verbose logging to show progress (files found, aggregating content, etc.)
+  - [x] 2.1 Create `build.py` skeleton with main function and command-line argument parsing (expects directory path as first argument)
+  - [x] 2.2 Implement recursive directory scanning function that walks directory tree and collects all `.md` files in alphabetical order
+  - [x] 2.3 Implement header level adjustment logic that tracks directory depth and increments header levels (# becomes ##, ## becomes ###, etc.) accordingly
+  - [x] 2.4 Implement directory-to-header conversion that creates header lines from directory names based on depth level
+  - [x] 2.5 Implement content aggregation function that combines adjusted markdown content into a single temporary file (`{dirname}_combined.md`)
+  - [x] 2.6 Add error handling for missing/invalid directory paths with clear error messages
+  - [x] 2.7 Add error handling for directories with no `.md` files found
+  - [x] 2.8 Implement dynamic output filename generation based on source directory name
+  - [x] 2.9 Add cleanup logic to remove temporary combined markdown file after build completes or fails
+  - [x] 2.10 Add verbose logging to show progress (files found, aggregating content, etc.)
 - [ ] 3.0 Create Pandoc Lua filter for diagram rendering (PlantUML and Mermaid)
   - [ ] 3.1 Create `diagram-generator.lua` file with Pandoc filter skeleton structure
   - [ ] 3.2 Implement code block detection logic to identify blocks with `plantuml` language identifier
