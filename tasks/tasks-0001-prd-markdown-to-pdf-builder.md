@@ -1,0 +1,82 @@
+# Task List: Markdown-to-PDF Builder
+
+Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-builder.md)
+
+## Relevant Files
+
+- `build.sh` - Main bash orchestration script that manages Docker containers, validates inputs, and coordinates the build process
+- `build.py` - Python script that handles recursive directory scanning, header level adjustment, and content aggregation
+- `diagram-generator.lua` - Pandoc Lua filter that intercepts PlantUML and Mermaid code blocks and calls Docker servers for rendering
+- `pyproject.toml` - Python project configuration defining dependencies and package metadata for uv
+- `README.md` - User-facing documentation with installation instructions, prerequisites, and usage examples
+- `.gitignore` - Git ignore patterns for .venv/, temporary files, and build artifacts
+
+### Notes
+
+- This project uses `uv` for Python package management instead of pip/venv
+- Docker is required for running PlantUML and Mermaid rendering servers
+- Pandoc 2.x+ and XeLaTeX must be installed on the system
+- All Python code should be executed using `.venv/bin/python` to ensure dependency isolation
+
+## Tasks
+
+- [ ] 1.0 Set up project structure and Python environment configuration
+  - [ ] 1.1 Create `pyproject.toml` with project metadata (name, version, requires-python >= 3.9)
+  - [ ] 1.2 Add Python dependencies to `pyproject.toml` (requests library for HTTP calls if needed)
+  - [ ] 1.3 Create `.gitignore` with entries for `.venv/`, `*.pdf`, `*_combined.md`, `__pycache__/`, and `.DS_Store`
+  - [ ] 1.4 Initialize uv virtual environment by running `uv venv` to create `.venv/`
+  - [ ] 1.5 Verify environment setup by running `uv sync` to install dependencies
+- [ ] 2.0 Implement core Python build script (build.py) with directory scanning and content aggregation
+  - [ ] 2.1 Create `build.py` skeleton with main function and command-line argument parsing (expects directory path as first argument)
+  - [ ] 2.2 Implement recursive directory scanning function that walks directory tree and collects all `.md` files in alphabetical order
+  - [ ] 2.3 Implement header level adjustment logic that tracks directory depth and increments header levels (# becomes ##, ## becomes ###, etc.) accordingly
+  - [ ] 2.4 Implement directory-to-header conversion that creates header lines from directory names based on depth level
+  - [ ] 2.5 Implement content aggregation function that combines adjusted markdown content into a single temporary file (`{dirname}_combined.md`)
+  - [ ] 2.6 Add error handling for missing/invalid directory paths with clear error messages
+  - [ ] 2.7 Add error handling for directories with no `.md` files found
+  - [ ] 2.8 Implement dynamic output filename generation based on source directory name
+  - [ ] 2.9 Add cleanup logic to remove temporary combined markdown file after build completes or fails
+  - [ ] 2.10 Add verbose logging to show progress (files found, aggregating content, etc.)
+- [ ] 3.0 Create Pandoc Lua filter for diagram rendering (PlantUML and Mermaid)
+  - [ ] 3.1 Create `diagram-generator.lua` file with Pandoc filter skeleton structure
+  - [ ] 3.2 Implement code block detection logic to identify blocks with `plantuml` language identifier
+  - [ ] 3.3 Implement PlantUML HTTP API call to `http://localhost:8080/plantuml/png/` with diagram code as request body
+  - [ ] 3.4 Implement image download and temporary file storage for PlantUML rendered diagrams
+  - [ ] 3.5 Implement code block replacement logic that converts PlantUML code blocks to Pandoc image elements
+  - [ ] 3.6 Implement code block detection logic to identify blocks with `mermaid` language identifier
+  - [ ] 3.7 Implement Mermaid HTTP API call to Mermaid server endpoint with diagram code as request body
+  - [ ] 3.8 Implement image download and temporary file storage for Mermaid rendered diagrams
+  - [ ] 3.9 Implement code block replacement logic that converts Mermaid code blocks to Pandoc image elements
+  - [ ] 3.10 Add error handling for HTTP request failures (server unavailable, timeout, invalid response)
+  - [ ] 3.11 Add error handling for invalid diagram syntax with clear error messages indicating which diagram failed
+  - [ ] 3.12 Add cleanup logic for temporary diagram image files
+- [ ] 4.0 Implement bash orchestration script (build.sh) with Docker container management
+  - [ ] 4.1 Create `build.sh` file with bash shebang and basic script structure
+  - [ ] 4.2 Implement CLI argument parsing to extract `--dir` parameter value
+  - [ ] 4.3 Add validation to ensure `--dir` parameter is provided and points to valid directory
+  - [ ] 4.4 Add prerequisite checks for required tools: Docker, Pandoc, uv, XeLaTeX (with clear error messages if missing)
+  - [ ] 4.5 Implement Docker container startup for PlantUML server (`docker run -d --name plantuml-server -p 8080:8080 plantuml/plantuml-server`)
+  - [ ] 4.6 Implement Docker container startup for Mermaid server (appropriate docker run command with port mapping)
+  - [ ] 4.7 Implement health check logic that waits for both Docker containers to be ready (retry with timeout)
+  - [ ] 4.8 Add error handling for Docker container startup failures with clear error messages
+  - [ ] 4.9 Implement Python build script invocation using `.venv/bin/python build.py <dir>` with error propagation
+  - [ ] 4.10 Implement Pandoc invocation with appropriate flags: `--lua-filter=diagram-generator.lua`, `--pdf-engine=xelatex`, `--toc`, `--number-sections`, `-o output.pdf`
+  - [ ] 4.11 Implement cleanup function that stops and removes Docker containers (`docker stop` and `docker rm`)
+  - [ ] 4.12 Add trap handler to ensure cleanup runs even if script fails or is interrupted (trap cleanup EXIT)
+  - [ ] 4.13 Add success message displaying output PDF location and build completion time
+  - [ ] 4.14 Add failure messages with actionable next steps for common error scenarios
+- [ ] 5.0 Add documentation, testing, and validation
+  - [ ] 5.1 Create `README.md` with project overview and problem statement
+  - [ ] 5.2 Add installation instructions to README covering prerequisite installation (Docker, Pandoc, LaTeX, uv)
+  - [ ] 5.3 Add setup instructions for creating virtual environment (`uv venv` and `uv sync`)
+  - [ ] 5.4 Add usage examples showing basic command execution (`./build.sh --dir=./my-docs`)
+  - [ ] 5.5 Document expected directory structure and file organization recommendations (numbered prefixes)
+  - [ ] 5.6 Document supported diagram types (PlantUML and Mermaid) with syntax examples
+  - [ ] 5.7 Create sample test documentation directory with example markdown files and diagrams for validation
+  - [ ] 5.8 Test complete build workflow with sample documentation to verify PDF generation
+  - [ ] 5.9 Validate PlantUML diagram rendering by checking rendered diagrams appear correctly in output PDF
+  - [ ] 5.10 Validate Mermaid diagram rendering by checking rendered diagrams appear correctly in output PDF
+  - [ ] 5.11 Test error handling by attempting builds with missing directory, no markdown files, and invalid diagram syntax
+  - [ ] 5.12 Verify build reproducibility by comparing PDFs generated from same source on different machines (if available)
+  - [ ] 5.13 Measure and document build time for sample documentation to verify < 2 minute target
+  - [ ] 5.14 Add troubleshooting section to README covering common issues (Docker not running, missing LaTeX packages, etc.)
