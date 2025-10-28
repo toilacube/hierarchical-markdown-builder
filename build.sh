@@ -22,7 +22,7 @@ handle_error() {
     echo "Common troubleshooting steps:"
     echo "  1. Check that all prerequisites are installed (Docker, Pandoc, uv, XeLaTeX)"
     echo "  2. Verify Docker daemon is running: docker info"
-    echo "  3. Check for port conflicts: lsof -i :8080 and lsof -i :8081"
+    echo "  3. Check for port conflicts: lsof -i :8080 and lsof -i :3000"
     echo "  4. Review error messages above for specific issues"
     echo "  5. Check the README.md for detailed setup instructions"
     echo ""
@@ -146,9 +146,9 @@ start_mermaid_server() {
         exit 1
     fi
 
-    # Check if port 8081 is already in use
-    if lsof -Pi :8081 -sTCP:LISTEN -t &> /dev/null; then
-        echo "Warning: Port 8081 is already in use"
+    # Check if port 3000 is already in use
+    if lsof -Pi :3000 -sTCP:LISTEN -t &> /dev/null; then
+        echo "Warning: Port 3000 is already in use"
         echo "Attempting to use existing service..."
     fi
 
@@ -160,7 +160,7 @@ start_mermaid_server() {
 
     # Start Mermaid server container
     local error_output
-    error_output=$(docker run -d --name mermaid-server -p 8081:8081 ghcr.io/mermaid-js/mermaid-cli:latest 2>&1)
+    error_output=$(docker run -d --name mermaid-server -p 3000:80 tomwright/mermaid-server:latest 2>&1)
     local exit_code=$?
 
     if [ $exit_code -eq 0 ]; then
@@ -170,11 +170,11 @@ start_mermaid_server() {
         echo "Docker error: $error_output"
         echo ""
         echo "Possible causes:"
-        echo "  - Port 8081 is already in use by another process"
-        echo "  - Docker image 'ghcr.io/mermaid-js/mermaid-cli:latest' is not available"
+        echo "  - Port 3000 is already in use by another process"
+        echo "  - Docker image 'tomwright/mermaid-server:latest' is not available"
         echo "  - Insufficient Docker resources (memory, CPU)"
         echo ""
-        echo "Try running: docker pull ghcr.io/mermaid-js/mermaid-cli:latest"
+        echo "Try running: docker pull tomwright/mermaid-server:latest"
         cleanup
         exit 1
     fi
@@ -215,7 +215,7 @@ wait_for_containers() {
     echo -n "Checking Mermaid server... "
     elapsed=0
     while [ $elapsed -lt $max_wait ]; do
-        if docker exec mermaid-server echo "ready" &> /dev/null; then
+        if curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 | grep -q "200\|302\|404"; then
             echo "ready!"
             break
         fi
@@ -230,7 +230,7 @@ wait_for_containers() {
         echo "Troubleshooting steps:"
         echo "  - Check if the container is running: docker ps -a"
         echo "  - Check container logs: docker logs mermaid-server"
-        echo "  - Verify the container is responsive: docker exec mermaid-server echo test"
+        echo "  - Verify port 3000 is accessible: curl http://localhost:3000"
         cleanup
         exit 1
     fi

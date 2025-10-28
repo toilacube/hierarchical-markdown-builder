@@ -8,7 +8,6 @@ for PDF conversion via Pandoc.
 """
 
 import argparse
-import atexit
 import re
 import sys
 from pathlib import Path
@@ -264,10 +263,9 @@ def main():
     combined_file = Path(f"{output_basename}_combined.md")
 
     # Track the temporary file for cleanup
+    # NOTE: Cleanup is now handled by the bash orchestration script (build.sh)
+    # after Pandoc has processed the combined markdown file
     _temp_file_to_cleanup = combined_file
-
-    # Register cleanup function to run on exit (success or failure)
-    atexit.register(cleanup_temp_file, verbose=args.verbose)
 
     # Aggregate markdown content
     aggregate_markdown_content(

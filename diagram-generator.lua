@@ -102,83 +102,38 @@ local function call_plantuml_api(diagram_code)
   return image_data
 end
 
--- Function to encode string to base64 (URL-safe)
--- Uses base64 command-line tool
-local function base64_encode(str)
-  local temp_input = os.tmpname()
-  local temp_output = os.tmpname()
-
-  -- Write string to temporary file
-  local f = io.open(temp_input, 'w')
-  if not f then
-    io.stderr:write('Error: Could not create temporary file for base64 encoding\n')
-    return nil
-  end
-  f:write(str)
-  f:close()
-
-  -- Encode using base64 command (URL-safe with -w0 for no line wrapping)
-  local encode_command = string.format(
-    'base64 -w0 < %s > %s',
-    temp_input,
-    temp_output
-  )
-
-  local exit_code = os.execute(encode_command)
-  os.remove(temp_input)
-
-  if exit_code ~= 0 and exit_code ~= true then
-    io.stderr:write('Error: Failed to base64 encode Mermaid diagram\n')
-    os.remove(temp_output)
-    return nil
-  end
-
-  -- Read encoded string
-  local output_file = io.open(temp_output, 'r')
-  if not output_file then
-    io.stderr:write('Error: Could not read base64 encoded output\n')
-    os.remove(temp_output)
-    return nil
-  end
-
-  local encoded = output_file:read('*all')
-  output_file:close()
-  os.remove(temp_output)
-
-  -- URL-safe base64: replace + with -, / with _, and remove = padding
-  encoded = encoded:gsub('+', '-'):gsub('/', '_'):gsub('=', ''):gsub('\n', '')
-
-  return encoded
-end
-
--- Function to make HTTP GET request to Mermaid server
+-- Function to make HTTP POST request to Mermaid server
 -- Returns the image data as a string, or nil on error
 local function call_mermaid_api(diagram_code)
-  -- For local mermaid.ink server running on port 3000
-  local server_url = 'http://localhost:3000/img/'
+  -- For tomwright/mermaid-server running on port 3000
+  local server_url = 'http://localhost:3000/generate?type=png'
 
-  -- Base64 encode the diagram code (URL-safe)
-  local encoded = base64_encode(diagram_code)
-  if not encoded then
-    io.stderr:write('Error: Failed to encode Mermaid diagram\n')
+  -- Create a temporary file with the diagram code
+  local temp_input = os.tmpname()
+  local f = io.open(temp_input, 'w')
+  if not f then
+    io.stderr:write('Error: Could not create temporary file for Mermaid input\n')
     return nil
   end
+  f:write(diagram_code)
+  f:close()
 
-  -- Construct the full URL
-  local full_url = server_url .. encoded
-
-  -- Use curl to GET the diagram image
+  -- Use curl to POST the diagram code to the Mermaid server
   -- Add timeout, connection timeout, and write HTTP status to temp file
   local temp_output = os.tmpname()
   local temp_http_code = os.tmpname()
   local curl_command = string.format(
-    'curl -s --connect-timeout 10 --max-time 30 -o %s -w "%%{http_code}" "%s" > %s 2>&1',
+    'curl -s -X POST --connect-timeout 10 --max-time 30 --header "Content-Type: text/plain" --data-binary @%s -o %s -w "%%{http_code}" %s > %s 2>&1',
+    temp_input,
     temp_output,
-    full_url,
+    server_url,
     temp_http_code
   )
 
   local exit_code = os.execute(curl_command)
+
+  -- Clean up input file
+  os.remove(temp_input)
 
   -- Read HTTP status code
   local http_code_file = io.open(temp_http_code, 'r')

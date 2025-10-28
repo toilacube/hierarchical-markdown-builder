@@ -4,12 +4,13 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
 
 ## Relevant Files
 
-- `build.sh` - Main bash orchestration script that manages Docker containers, validates inputs, and coordinates the build process
-- `build.py` - Python script that handles recursive directory scanning, header level adjustment, and content aggregation
-- `diagram-generator.lua` - Pandoc Lua filter that intercepts PlantUML and Mermaid code blocks, calls Docker servers for rendering, and converts them to embedded images
+- `build.sh` - Main bash orchestration script that manages Docker containers (PlantUML on port 8080, Mermaid on port 3000), validates inputs, and coordinates the build process
+- `build.py` - Python script that handles recursive directory scanning, header level adjustment, and content aggregation (cleanup logic removed to allow bash script to handle it)
+- `diagram-generator.lua` - Pandoc Lua filter that intercepts PlantUML and Mermaid code blocks, calls Docker servers for rendering (PlantUML via POST to /plantuml/png/, Mermaid via POST to /generate?type=png), and converts them to embedded images
 - `pyproject.toml` - Python project configuration defining dependencies and package metadata for uv
-- `README.md` - User-facing documentation with installation instructions, prerequisites, and usage examples (NOT YET UPDATED)
+- `README.md` - User-facing documentation with installation instructions, prerequisites, and usage examples
 - `.gitignore` - Git ignore patterns for .venv/, temporary files, and build artifacts
+- `sample-docs/` - Test documentation directory with example markdown files and diagrams for validation (contains PlantUML and Mermaid examples)
 
 ### Notes
 
@@ -66,14 +67,14 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
   - [x] 4.13 Add success message displaying output PDF location and build completion time
   - [x] 4.14 Add failure messages with actionable next steps for common error scenarios
 - [ ] 5.0 Add documentation, testing, and validation
-  - [ ] 5.1 Create `README.md` with project overview and problem statement
-  - [ ] 5.2 Add installation instructions to README covering prerequisite installation (Docker, Pandoc, LaTeX, uv)
-  - [ ] 5.3 Add setup instructions for creating virtual environment (`uv venv` and `uv sync`)
-  - [ ] 5.4 Add usage examples showing basic command execution (`./build.sh --dir=./my-docs`)
-  - [ ] 5.5 Document expected directory structure and file organization recommendations (numbered prefixes)
-  - [ ] 5.6 Document supported diagram types (PlantUML and Mermaid) with syntax examples
-  - [ ] 5.7 Create sample test documentation directory with example markdown files and diagrams for validation
-  - [ ] 5.8 Test complete build workflow with sample documentation to verify PDF generation
+  - [x] 5.1 Create `README.md` with project overview and problem statement
+  - [x] 5.2 Add installation instructions to README covering prerequisite installation (Docker, Pandoc, LaTeX, uv)
+  - [x] 5.3 Add setup instructions for creating virtual environment (`uv venv` and `uv sync`)
+  - [x] 5.4 Add usage examples showing basic command execution (`./build.sh --dir=./my-docs`)
+  - [x] 5.5 Document expected directory structure and file organization recommendations (numbered prefixes)
+  - [x] 5.6 Document supported diagram types (PlantUML and Mermaid) with syntax examples
+  - [x] 5.7 Create sample test documentation directory with example markdown files and diagrams for validation
+  - [x] 5.8 Test complete build workflow with sample documentation to verify PDF generation
   - [ ] 5.9 Validate PlantUML diagram rendering by checking rendered diagrams appear correctly in output PDF
   - [ ] 5.10 Validate Mermaid diagram rendering by checking rendered diagrams appear correctly in output PDF
   - [ ] 5.11 Test error handling by attempting builds with missing directory, no markdown files, and invalid diagram syntax
