@@ -354,6 +354,7 @@ main() {
         --pdf-engine=xelatex \
         --toc \
         --number-sections \
+        -V geometry:margin=0.6in \
         -o "$OUTPUT_PDF"; then
         echo "Error: Pandoc conversion failed"
         echo "Check the error messages above for details"

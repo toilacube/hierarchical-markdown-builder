@@ -2,6 +2,17 @@
 
 A build system that converts hierarchical markdown documentation into PDF output with automatic diagram rendering support.
 
+## Demo 
+
+**Folder Structure:**
+
+![Folder Structure](docs/images/example_hierarchical_markdown.png)
+
+**PDF Output:**
+
+![Example output](docs/images/example_output_1.png)
+![Example output](docs/images/example_output_2.png)
+
 ## Tech Stack
 
 - **Python 3.12**: Core build logic for markdown aggregation and header level adjustment
@@ -17,7 +28,7 @@ A build system that converts hierarchical markdown documentation into PDF output
 - Pandoc
 - LaTeX (XeLaTeX) with `texlive-xetex` and `texlive-latex-extra`
 - uv (Python package manager)
-- Python 3.x
+- Python 3.12
 
 ## Usage
 
