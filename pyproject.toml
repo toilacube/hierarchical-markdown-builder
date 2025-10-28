@@ -1,0 +1,8 @@
+[project]
+name = "markdown-to-pdf-builder"
+version = "0.1.0"
+description = "A markdown-to-PDF builder with diagram rendering support for PlantUML and Mermaid"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+]

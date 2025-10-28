@@ -21,11 +21,11 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
 ## Tasks
 
 - [ ] 1.0 Set up project structure and Python environment configuration
-  - [ ] 1.1 Create `pyproject.toml` with project metadata (name, version, requires-python >= 3.9)
-  - [ ] 1.2 Add Python dependencies to `pyproject.toml` (requests library for HTTP calls if needed)
-  - [ ] 1.3 Create `.gitignore` with entries for `.venv/`, `*.pdf`, `*_combined.md`, `__pycache__/`, and `.DS_Store`
-  - [ ] 1.4 Initialize uv virtual environment by running `uv venv` to create `.venv/`
-  - [ ] 1.5 Verify environment setup by running `uv sync` to install dependencies
+  - [x] 1.1 Create `pyproject.toml` with project metadata (name, version, requires-python >= 3.9)
+  - [x] 1.2 Add Python dependencies to `pyproject.toml` (requests library for HTTP calls if needed)
+  - [x] 1.3 Create `.gitignore` with entries for `.venv/`, `*.pdf`, `*_combined.md`, `__pycache__/`, and `.DS_Store`
+  - [x] 1.4 Initialize uv virtual environment by running `uv venv` to create `.venv/`
+  - [x] 1.5 Verify environment setup by running `uv sync` to install dependencies
 - [ ] 2.0 Implement core Python build script (build.py) with directory scanning and content aggregation
   - [ ] 2.1 Create `build.py` skeleton with main function and command-line argument parsing (expects directory path as first argument)
   - [ ] 2.2 Implement recursive directory scanning function that walks directory tree and collects all `.md` files in alphabetical order

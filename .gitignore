@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+
+# Build artifacts
+*.pdf
+*_combined.md
+
+# Python cache
+__pycache__/
+
+# macOS
+.DS_Store
