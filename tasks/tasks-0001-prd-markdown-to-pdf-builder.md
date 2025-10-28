@@ -6,9 +6,9 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
 
 - `build.sh` - Main bash orchestration script that manages Docker containers, validates inputs, and coordinates the build process
 - `build.py` - Python script that handles recursive directory scanning, header level adjustment, and content aggregation
-- `diagram-generator.lua` - Pandoc Lua filter that intercepts PlantUML and Mermaid code blocks and calls Docker servers for rendering
+- `diagram-generator.lua` - Pandoc Lua filter that intercepts PlantUML and Mermaid code blocks, calls Docker servers for rendering, and converts them to embedded images
 - `pyproject.toml` - Python project configuration defining dependencies and package metadata for uv
-- `README.md` - User-facing documentation with installation instructions, prerequisites, and usage examples
+- `README.md` - User-facing documentation with installation instructions, prerequisites, and usage examples (NOT YET UPDATED)
 - `.gitignore` - Git ignore patterns for .venv/, temporary files, and build artifacts
 
 ### Notes
@@ -37,7 +37,7 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
   - [x] 2.8 Implement dynamic output filename generation based on source directory name
   - [x] 2.9 Add cleanup logic to remove temporary combined markdown file after build completes or fails
   - [x] 2.10 Add verbose logging to show progress (files found, aggregating content, etc.)
-- [ ] 3.0 Create Pandoc Lua filter for diagram rendering (PlantUML and Mermaid)
+- [x] 3.0 Create Pandoc Lua filter for diagram rendering (PlantUML and Mermaid)
   - [x] 3.1 Create `diagram-generator.lua` file with Pandoc filter skeleton structure
   - [x] 3.2 Implement code block detection logic to identify blocks with `plantuml` language identifier
   - [x] 3.3 Implement PlantUML HTTP API call to `http://localhost:8080/plantuml/png/` with diagram code as request body
@@ -50,21 +50,21 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
   - [x] 3.10 Add error handling for HTTP request failures (server unavailable, timeout, invalid response)
   - [x] 3.11 Add error handling for invalid diagram syntax with clear error messages indicating which diagram failed
   - [x] 3.12 Add cleanup logic for temporary diagram image files
-- [ ] 4.0 Implement bash orchestration script (build.sh) with Docker container management
-  - [ ] 4.1 Create `build.sh` file with bash shebang and basic script structure
-  - [ ] 4.2 Implement CLI argument parsing to extract `--dir` parameter value
-  - [ ] 4.3 Add validation to ensure `--dir` parameter is provided and points to valid directory
-  - [ ] 4.4 Add prerequisite checks for required tools: Docker, Pandoc, uv, XeLaTeX (with clear error messages if missing)
-  - [ ] 4.5 Implement Docker container startup for PlantUML server (`docker run -d --name plantuml-server -p 8080:8080 plantuml/plantuml-server`)
-  - [ ] 4.6 Implement Docker container startup for Mermaid server (appropriate docker run command with port mapping)
-  - [ ] 4.7 Implement health check logic that waits for both Docker containers to be ready (retry with timeout)
-  - [ ] 4.8 Add error handling for Docker container startup failures with clear error messages
-  - [ ] 4.9 Implement Python build script invocation using `.venv/bin/python build.py <dir>` with error propagation
-  - [ ] 4.10 Implement Pandoc invocation with appropriate flags: `--lua-filter=diagram-generator.lua`, `--pdf-engine=xelatex`, `--toc`, `--number-sections`, `-o output.pdf`
-  - [ ] 4.11 Implement cleanup function that stops and removes Docker containers (`docker stop` and `docker rm`)
-  - [ ] 4.12 Add trap handler to ensure cleanup runs even if script fails or is interrupted (trap cleanup EXIT)
-  - [ ] 4.13 Add success message displaying output PDF location and build completion time
-  - [ ] 4.14 Add failure messages with actionable next steps for common error scenarios
+- [x] 4.0 Implement bash orchestration script (build.sh) with Docker container management
+  - [x] 4.1 Create `build.sh` file with bash shebang and basic script structure
+  - [x] 4.2 Implement CLI argument parsing to extract `--dir` parameter value
+  - [x] 4.3 Add validation to ensure `--dir` parameter is provided and points to valid directory
+  - [x] 4.4 Add prerequisite checks for required tools: Docker, Pandoc, uv, XeLaTeX (with clear error messages if missing)
+  - [x] 4.5 Implement Docker container startup for PlantUML server (`docker run -d --name plantuml-server -p 8080:8080 plantuml/plantuml-server`)
+  - [x] 4.6 Implement Docker container startup for Mermaid server (appropriate docker run command with port mapping)
+  - [x] 4.7 Implement health check logic that waits for both Docker containers to be ready (retry with timeout)
+  - [x] 4.8 Add error handling for Docker container startup failures with clear error messages
+  - [x] 4.9 Implement Python build script invocation using `.venv/bin/python build.py <dir>` with error propagation
+  - [x] 4.10 Implement Pandoc invocation with appropriate flags: `--lua-filter=diagram-generator.lua`, `--pdf-engine=xelatex`, `--toc`, `--number-sections`, `-o output.pdf`
+  - [x] 4.11 Implement cleanup function that stops and removes Docker containers (`docker stop` and `docker rm`)
+  - [x] 4.12 Add trap handler to ensure cleanup runs even if script fails or is interrupted (trap cleanup EXIT)
+  - [x] 4.13 Add success message displaying output PDF location and build completion time
+  - [x] 4.14 Add failure messages with actionable next steps for common error scenarios
 - [ ] 5.0 Add documentation, testing, and validation
   - [ ] 5.1 Create `README.md` with project overview and problem statement
   - [ ] 5.2 Add installation instructions to README covering prerequisite installation (Docker, Pandoc, LaTeX, uv)
