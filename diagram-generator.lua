@@ -14,7 +14,7 @@ local pandoc = require 'pandoc'
 -- Function to make HTTP POST request to PlantUML server
 -- Returns the image data as a string, or nil on error
 local function call_plantuml_api(diagram_code)
-  local server_url = 'http://localhost:8080/plantuml/png/'
+  local server_url = 'http://localhost:8080/png'
 
   -- Create a temporary file with the diagram code
   local temp_input = os.tmpname()

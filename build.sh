@@ -116,7 +116,7 @@ start_plantuml_server() {
 
     # Start PlantUML server container
     local error_output
-    error_output=$(docker run -d --name plantuml-server -p 8080:8080 plantuml/plantuml-server 2>&1)
+    error_output=$(docker run -d --name plantuml-server -p 8080:8080  plantuml/plantuml-server:jetty 2>&1)
     local exit_code=$?
 
     if [ $exit_code -eq 0 ]; then
@@ -240,21 +240,21 @@ wait_for_containers() {
 
 # Cleanup function to stop and remove Docker containers
 cleanup() {
-    echo "Cleaning up..."
+    echo "Not Cleaning up..."
 
-    # Stop and remove PlantUML container
-    if docker ps -a --format '{{.Names}}' | grep -q '^plantuml-server$'; then
-        echo "Stopping PlantUML server..."
-        docker stop plantuml-server &> /dev/null || true
-        docker rm plantuml-server &> /dev/null || true
-    fi
+    # # Stop and remove PlantUML container
+    # if docker ps -a --format '{{.Names}}' | grep -q '^plantuml-server$'; then
+    #     echo "Stopping PlantUML server..."
+    #     docker stop plantuml-server &> /dev/null || true
+    #     docker rm plantuml-server &> /dev/null || true
+    # fi
 
-    # Stop and remove Mermaid container
-    if docker ps -a --format '{{.Names}}' | grep -q '^mermaid-server$'; then
-        echo "Stopping Mermaid server..."
-        docker stop mermaid-server &> /dev/null || true
-        docker rm mermaid-server &> /dev/null || true
-    fi
+    # # Stop and remove Mermaid container
+    # if docker ps -a --format '{{.Names}}' | grep -q '^mermaid-server$'; then
+    #     echo "Stopping Mermaid server..."
+    #     docker stop mermaid-server &> /dev/null || true
+    #     docker rm mermaid-server &> /dev/null || true
+    # fi
 }
 
 # Main function
