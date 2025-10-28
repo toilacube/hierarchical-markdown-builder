@@ -26,7 +26,7 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
   - [x] 1.3 Create `.gitignore` with entries for `.venv/`, `*.pdf`, `*_combined.md`, `__pycache__/`, and `.DS_Store`
   - [x] 1.4 Initialize uv virtual environment by running `uv venv` to create `.venv/`
   - [x] 1.5 Verify environment setup by running `uv sync` to install dependencies
-- [ ] 2.0 Implement core Python build script (build.py) with directory scanning and content aggregation
+- [x] 2.0 Implement core Python build script (build.py) with directory scanning and content aggregation
   - [x] 2.1 Create `build.py` skeleton with main function and command-line argument parsing (expects directory path as first argument)
   - [x] 2.2 Implement recursive directory scanning function that walks directory tree and collects all `.md` files in alphabetical order
   - [x] 2.3 Implement header level adjustment logic that tracks directory depth and increments header levels (# becomes ##, ## becomes ###, etc.) accordingly
