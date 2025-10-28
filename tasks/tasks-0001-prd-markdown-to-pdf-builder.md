@@ -38,18 +38,18 @@ Generated from: [0001-prd-markdown-to-pdf-builder.md](0001-prd-markdown-to-pdf-b
   - [x] 2.9 Add cleanup logic to remove temporary combined markdown file after build completes or fails
   - [x] 2.10 Add verbose logging to show progress (files found, aggregating content, etc.)
 - [ ] 3.0 Create Pandoc Lua filter for diagram rendering (PlantUML and Mermaid)
-  - [ ] 3.1 Create `diagram-generator.lua` file with Pandoc filter skeleton structure
-  - [ ] 3.2 Implement code block detection logic to identify blocks with `plantuml` language identifier
-  - [ ] 3.3 Implement PlantUML HTTP API call to `http://localhost:8080/plantuml/png/` with diagram code as request body
-  - [ ] 3.4 Implement image download and temporary file storage for PlantUML rendered diagrams
-  - [ ] 3.5 Implement code block replacement logic that converts PlantUML code blocks to Pandoc image elements
-  - [ ] 3.6 Implement code block detection logic to identify blocks with `mermaid` language identifier
-  - [ ] 3.7 Implement Mermaid HTTP API call to Mermaid server endpoint with diagram code as request body
-  - [ ] 3.8 Implement image download and temporary file storage for Mermaid rendered diagrams
-  - [ ] 3.9 Implement code block replacement logic that converts Mermaid code blocks to Pandoc image elements
-  - [ ] 3.10 Add error handling for HTTP request failures (server unavailable, timeout, invalid response)
-  - [ ] 3.11 Add error handling for invalid diagram syntax with clear error messages indicating which diagram failed
-  - [ ] 3.12 Add cleanup logic for temporary diagram image files
+  - [x] 3.1 Create `diagram-generator.lua` file with Pandoc filter skeleton structure
+  - [x] 3.2 Implement code block detection logic to identify blocks with `plantuml` language identifier
+  - [x] 3.3 Implement PlantUML HTTP API call to `http://localhost:8080/plantuml/png/` with diagram code as request body
+  - [x] 3.4 Implement image download and temporary file storage for PlantUML rendered diagrams
+  - [x] 3.5 Implement code block replacement logic that converts PlantUML code blocks to Pandoc image elements
+  - [x] 3.6 Implement code block detection logic to identify blocks with `mermaid` language identifier
+  - [x] 3.7 Implement Mermaid HTTP API call to Mermaid server endpoint with diagram code as request body
+  - [x] 3.8 Implement image download and temporary file storage for Mermaid rendered diagrams
+  - [x] 3.9 Implement code block replacement logic that converts Mermaid code blocks to Pandoc image elements
+  - [x] 3.10 Add error handling for HTTP request failures (server unavailable, timeout, invalid response)
+  - [x] 3.11 Add error handling for invalid diagram syntax with clear error messages indicating which diagram failed
+  - [x] 3.12 Add cleanup logic for temporary diagram image files
 - [ ] 4.0 Implement bash orchestration script (build.sh) with Docker container management
   - [ ] 4.1 Create `build.sh` file with bash shebang and basic script structure
   - [ ] 4.2 Implement CLI argument parsing to extract `--dir` parameter value
